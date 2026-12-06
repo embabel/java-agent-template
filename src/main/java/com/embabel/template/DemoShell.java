@@ -5,13 +5,13 @@ import com.embabel.agent.core.AgentPlatform;
 import com.embabel.agent.domain.io.UserInput;
 import com.embabel.template.agent.WriteAndReviewAgent;
 import com.embabel.template.injected.InjectedDemo;
-import org.springframework.shell.standard.ShellComponent;
-import org.springframework.shell.standard.ShellMethod;
+import org.springframework.shell.core.command.annotation.Command;
+import org.springframework.stereotype.Component;
 
-@ShellComponent
+@Component
 record DemoShell(InjectedDemo injectedDemo, AgentPlatform agentPlatform) {
 
-    @ShellMethod("Demo")
+    @Command(description = "Demo")
     String demo() {
         // Illustrate calling an agent programmatically,
         // as most often occurs in real applications.
@@ -21,7 +21,7 @@ record DemoShell(InjectedDemo injectedDemo, AgentPlatform agentPlatform) {
         return reviewedStory.getContent();
     }
 
-    @ShellMethod("Invent an animal")
+    @Command(description = "Invent an animal")
     String animal() {
         return injectedDemo.inventAnimal().toString();
     }
